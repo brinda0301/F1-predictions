@@ -210,7 +210,7 @@ Python 3.12, NumPy, XGBoost, scikit-learn, FastF1, Streamlit, Plotly. Race data 
 - **Practice-pace fallback**: a driver missing from FP1 scores 0.3, so a rookie-run absence reads as slowness. Use the median instead.
 - **Mean position error**: still counts a retirement from the front as a 17-place miss.
 - **Ensemble**: XGBoost picks the podium set, Monte Carlo orders it.
-- **Monte Carlo overconfidence**: the halved temperature leaves little probability for drivers behind the favourite (Antonelli 0.3% at Singapore, finished P3). Test blending with the pole prior on data not used to choose settings.
+- **Too little probability for long shots**: Monte Carlo is not overconfident on its favourite. Across 20 races, drivers it gave 30 to 50% won 6 of 9 times, and drivers above 50% won 4 of 5. The weakness is the tail: when the favourite loses, the winner had almost nothing (Mexico, P5 winner, cost 3.39). Test blending with the pole prior on data not used to choose settings.
 - **Practice pace for XGBoost**: Leclerc topped FP1 and FP2 at Austin and finished P2 with 3.6% from XGBoost, which reads no practice data.
 - **Refresh hand-set team constants** from measured pace. Neutral values failed at R18, so the constants carry signal but are stale.
 - **Teammate gap**: rewards beating a teammate who had a bad session (Norris P3 from P6 at Mexico). A cap failed at R19. Revisit with the full season.
