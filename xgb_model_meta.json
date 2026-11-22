@@ -1146,6 +1146,10 @@
    [
     "2025-11-23",
     0.3929
+   ],
+   [
+    "2026-11-22",
+    0.5421
    ]
   ],
   "madring": [
@@ -1249,7 +1253,7 @@
    "date": "2026-12-06"
   }
  },
- "ot_mean": 0.75199,
+ "ot_mean": 0.75123,
  "features": [
   "gap",
   "log_grid",
@@ -1278,8 +1282,8 @@
   "random_state": 42,
   "verbosity": 0
  },
- "training_races": 111,
- "training_rows": 2258,
+ "training_races": 112,
+ "training_rows": 2280,
  "seasons": [
   2022,
   2023,
@@ -1287,5 +1291,5 @@
   2025,
   2026
  ],
- "last_race": "2026 R20 Brazilian Grand Prix"
+ "last_race": "2026 R21 Las Vegas Grand Prix"
 }

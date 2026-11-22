@@ -578,6 +578,34 @@
       "xgb_brier": 0.072,
       "pole_log_loss": 0.6843,
       "pole_brier": 0.2966
+    },
+    {
+      "round": 21,
+      "race": "Las_Vegas",
+      "predicted_winner": "Andrea Kimi Antonelli",
+      "predicted_win_pct": 39.48,
+      "actual_winner": "Max Verstappen",
+      "correct": false,
+      "podium_predicted": [
+        "Andrea Kimi Antonelli",
+        "Max Verstappen",
+        "George Russell"
+      ],
+      "podium_actual": [
+        "Max Verstappen",
+        "Lando Norris",
+        "Oscar Piastri"
+      ],
+      "podium_overlap": 1,
+      "mean_position_error": 3.33,
+      "xgb_winner_correct": true,
+      "xgb_podium_overlap": 2,
+      "mc_log_loss": 1.5029,
+      "mc_brier": 0.8187,
+      "xgb_log_loss": 0.9863,
+      "xgb_brier": 0.5466,
+      "pole_log_loss": 0.6843,
+      "pole_brier": 0.2966
     }
   ],
   "engine_versions": [

@@ -8,7 +8,7 @@ Monte Carlo vs XGBoost, predicting every 2026 Grand Prix winner from timing data
 
 1. **The original model added nothing over the grid.** A 48-race backtest of 2024-2025 showed it picked the pole sitter in 45 races and tied "always pick pole" at 28 winners each. Fifteen of eighteen features changed nothing.
 2. **Both models were rebuilt at R17 and tested on races they had not seen.** XGBoost v2 cut log loss from 1.461 to 1.062 and went from 5 to 8 correct winners over 13 rounds. Monte Carlo went from 1.390 to 1.083 on 2026 and from 1.821 to 1.445 on 2024-2025.
-3. **Live since the rebuild, both models beat the pole baseline on log loss in all four races.** Average across R17-R20: Monte Carlo 1.139, XGBoost 1.364, always picking pole 1.646. Both models named the R17, R18 and R20 winners, all from pole, and missed R19, won by Verstappen from P5.
+3. **Live since the rebuild, both models beat the pole baseline on log loss in 4 of 5 races.** Average across R17-R21: Monte Carlo 1.212, XGBoost 1.288, always picking pole 1.454. Both models named the R17, R18 and R20 winners, all from pole, and missed R19, won by Verstappen from P5. At R21 they split: XGBoost named Verstappen from pole, Monte Carlo picked Antonelli from P6. Pole beat both on log loss that night.
 4. **Winner counts barely move. Probability on the winner does.** Hit rate cannot separate a good model from the grid, so every round is scored on log loss.
 
 ## The Two Models
@@ -43,11 +43,11 @@ XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranke
 | 18 | United States GP | Kimi Antonelli (66.7%) | Kimi Antonelli (58.3%) | Kimi Antonelli | Correct | Correct |
 | 19 | Mexico City GP | Lewis Hamilton (40.5%) | Lewis Hamilton (44.9%) | Max Verstappen | Miss | Miss |
 | 20 | Brazilian GP | Lando Norris (60.56%) | Lando Norris (77.0%) | Lando Norris | Correct | Correct |
-| 21 | Las Vegas GP | Andrea Kimi Antonelli (39.48%) | Max Verstappen (37.3%) | pending | | |
+| 21 | Las Vegas GP | Andrea Kimi Antonelli (39.48%) | Max Verstappen (37.3%) | Max Verstappen | Miss | Correct |
 
-**Kimi Antonelli clinched the 2026 title at Mexico City** with a third place and four races left, the youngest champion in F1 history at 20. He won 9 of the first 20 races. Monte Carlo picked him to win 5 times and was right 4 of those.
+**Kimi Antonelli clinched the 2026 title at Mexico City** with a third place and four races left, the youngest champion in F1 history at 20. He won 9 of the first 21 races. Monte Carlo picked him to win 6 times and was right 4 of those.
 
-**After 20 races**: Monte Carlo 12/20 winners (60%). XGBoost 8/17 (47%). Always picking pole: 14/20 (70%).
+**After 21 races**: Monte Carlo 12/21 winners (57%). XGBoost 9/18 (50%). Always picking pole: 15/21 (71%).
 
 **Log loss, R1-R16 as published** (lower is better): Monte Carlo 1.490, XGBoost v1 1.461 over 13 rounds, pole baseline 1.086. The pole baseline beat both published models. That gap is what the R17 upgrades target.
 
@@ -59,6 +59,7 @@ XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranke
 | R18 United States | Antonelli, from pole | 0.405 | 0.539 | 0.684 | Monte Carlo called the exact podium. Red Bull P3 and P6, as Monte Carlo's team constants implied |
 | R19 Mexico City | Verstappen, from P5 | 3.390 | 4.029 | 4.531 | First race won from off pole since the rebuild. Monte Carlo had Verstappen 6th at 3.4%, XGBoost 5th at 1.8%. Both models had Russell P2, he finished P6. Norris, the pick questioned before the race, finished P5 |
 | R20 Brazil | Norris, from pole | 0.502 | 0.261 | 0.684 | Verstappen P2 from P21. Monte Carlo had him P3 on the podium at 38%. Hadjar P3 from P5. Antonelli, P2 on the grid, finished P5 |
+| R21 Las Vegas | Verstappen, from pole | 1.503 | 0.986 | 0.684 | Models split. Antonelli set the fastest qualifying lap, started P6 after an engine penalty and finished P4. Piastri P3 from P17. Russell P9 from P2 |
 
 Mexico is the case flagged in the season review: the sharper Monte Carlo puts little on drivers behind the favourite, so a P5 winner costs about 3.4. Both models still lost less than the pole baseline, which gives P5 about 1%. First of the six frozen races.
 
