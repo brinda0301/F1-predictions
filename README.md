@@ -44,6 +44,7 @@ XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranke
 | 19 | Mexico City GP | Lewis Hamilton (40.5%) | Lewis Hamilton (44.9%) | Max Verstappen | Miss | Miss |
 | 20 | Brazilian GP | Lando Norris (60.56%) | Lando Norris (77.0%) | Lando Norris | Correct | Correct |
 | 21 | Las Vegas GP | Andrea Kimi Antonelli (39.48%) | Max Verstappen (37.3%) | Max Verstappen | Miss | Correct |
+| 22 | Qatar GP | George Russell (76.72%) | George Russell (75.3%) | pending | | |
 
 **Kimi Antonelli clinched the 2026 title at Mexico City** with a third place and four races left, the youngest champion in F1 history at 20. He won 9 of the first 21 races. Monte Carlo picked him to win 6 times and was right 4 of those.
 
