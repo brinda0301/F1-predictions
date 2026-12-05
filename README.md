@@ -45,6 +45,7 @@ XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranke
 | 20 | Brazilian GP | Lando Norris (60.56%) | Lando Norris (77.0%) | Lando Norris | Correct | Correct |
 | 21 | Las Vegas GP | Andrea Kimi Antonelli (39.48%) | Max Verstappen (37.3%) | Max Verstappen | Miss | Correct |
 | 22 | Qatar GP | George Russell (76.72%) | George Russell (75.3%) | Andrea Kimi Antonelli | Miss | Miss |
+| 23 | Abu Dhabi GP | Isack Hadjar (36.23%) | Isack Hadjar (58.6%) | pending | | |
 
 **Kimi Antonelli clinched the 2026 title at Mexico City** with a third place and four races left, the youngest champion in F1 history at 20. He won 10 of the first 22 races. Monte Carlo picked him to win 6 times and was right 4 of those.
 
@@ -61,7 +62,7 @@ XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranke
 | R19 Mexico City | Verstappen, from P5 | 3.390 | 4.029 | 4.531 | First race won from off pole since the rebuild. Monte Carlo had Verstappen 6th at 3.4%, XGBoost 5th at 1.8%. Both models had Russell P2, he finished P6. Norris, the pick questioned before the race, finished P5 |
 | R20 Brazil | Norris, from pole | 0.502 | 0.261 | 0.684 | Verstappen P2 from P21. Monte Carlo had him P3 on the podium at 38%. Hadjar P3 from P5. Antonelli, P2 on the grid, finished P5 |
 | R21 Las Vegas | Verstappen, from pole | 1.503 | 0.986 | 0.684 | Models split. Antonelli set the fastest qualifying lap, started P6 after an engine penalty and finished P4. Piastri P3 from P17. Russell P9 from P2 |
-| R22 Qatar | Antonelli, from P2 | 1.781 | 1.945 | 1.669 | Both models gave Russell about 75% from pole. Antonelli topped FP1, FP2 and FP3 and won. Practice pace is the off-season priority. R22 is not yet in XGBoost training: the timing API has no qualifying times for it |
+| R22 Qatar | Antonelli, from P2 | 1.781 | 1.945 | 1.669 | Both models gave Russell about 75% from pole. Antonelli topped FP1, FP2 and FP3 and won. Practice pace is the off-season priority. R22 qualifying times come from the race file: the timing API listed the order without times |
 
 Mexico is the case flagged in the season review: the sharper Monte Carlo puts little on drivers behind the favourite, so a P5 winner costs about 3.4. Both models still lost less than the pole baseline, which gives P5 about 1%. First of the six frozen races.
 
