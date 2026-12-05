@@ -103,6 +103,40 @@ def secs(clock):
         return None
 
 
+def _plain(name):
+    import unicodedata
+    return unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower().split()[-1]
+
+
+def local_qual_times(year, rnd, rows):
+    """Qualifying laps from races/NN_*/data.py, keyed by driverId.
+
+    The API sometimes publishes a round's qualifying order days before the lap
+    times (Qatar R22). The race file holds the times from the official F1
+    classification, so XGBoost trains on the round instead of skipping it.
+    Drivers are matched on family name, which is unique on the grid.
+    """
+    import importlib.util
+    for path in sorted(Path(__file__).parent.glob(f"races/{rnd:02d}_*/data.py")):
+        spec = importlib.util.spec_from_file_location("racefile", path)
+        mod = importlib.util.module_from_spec(spec)
+        try:
+            spec.loader.exec_module(mod)
+        except Exception:
+            continue
+        info = getattr(mod, "RACE_INFO", {})
+        if info.get("round") != rnd or not str(info.get("date", "")).startswith(str(year)):
+            continue
+        times = {_plain(g["driver"]): g["q_time"] for g in getattr(mod, "GRID", []) if g.get("q_time")}
+        out = {}
+        for x in rows:
+            t = times.get(_plain(x["Driver"]["familyName"]))
+            if t:
+                out[x["Driver"]["driverId"]] = t
+        return out
+    return {}
+
+
 def load(years):
     """Races as dicts: grid slot, finish, quali gap per driverId."""
     out = []
@@ -136,6 +170,8 @@ def load(years):
                     laps = [l for l in laps if l]
                     if laps:
                         best[x["Driver"]["driverId"]] = min(laps)
+                if not best:
+                    best = local_qual_times(year, rnd, rows)
                 if best:
                     pole = min(best.values())
                     for d, v in drivers.items():

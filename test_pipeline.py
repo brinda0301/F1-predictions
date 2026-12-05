@@ -312,3 +312,25 @@ if __name__ == "__main__":
             print(f"ERROR {t.__name__}: {type(exc).__name__}: {exc}")
     print(f"\n{len(tests) - failed}/{len(tests)} passed")
     sys.exit(1 if failed else 0)
+
+def test_unknown_driver_defaults_to_zero_seasons():
+    # A driver missing from SEASONS is a debutant or stand-in. The old fallback of 5
+    # gave Rafael Camara five seasons in Brazil, Las Vegas and Qatar.
+    import fetch_race_data as f
+    grid = [{"driver": "Test Rookie", "team": "Haas", "pos": 1},
+            {"driver": "Rafael Camara", "team": "Haas", "pos": 2}]
+    out, subs = f.driver_experience(grid, [])
+    assert out["Test Rookie"]["f1_seasons"] == 0
+    assert out["Rafael Camara"]["f1_seasons"] == 0
+
+
+def test_qualifying_times_fall_back_to_race_file():
+    # The API listed Qatar R22 qualifying with no lap times, so XGBoost skipped the
+    # round. The fallback reads the official times saved in the race file.
+    import history_data as pb
+    rows = [{"Driver": {"driverId": "russell", "familyName": "Russell"}},
+            {"Driver": {"driverId": "antonelli", "familyName": "Antonelli"}},
+            {"Driver": {"driverId": "perez", "familyName": "Pérez"}}]
+    t = pb.local_qual_times(2026, 22, rows)
+    assert set(t) == {"russell", "antonelli", "perez"}
+    assert round(t["antonelli"] - t["russell"], 3) == 0.128

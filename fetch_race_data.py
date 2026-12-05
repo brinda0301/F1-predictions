@@ -90,8 +90,11 @@ SEASONS = {
     "Liam Lawson": 2, "Arvid Lindblad": 0, "Ollie Bearman": 2,
     "Esteban Ocon": 9, "Nico Hulkenberg": 14, "Gabriel Bortoleto": 2,
     "Fernando Alonso": 23, "Lance Stroll": 9, "Valtteri Bottas": 13,
-    "Sergio Perez": 15, "Yuki Tsunoda": 6,
+    "Sergio Perez": 15, "Yuki Tsunoda": 6, "Rafael Camara": 0,
 }
+# A driver missing from SEASONS is almost always a debutant or stand-in, so the
+# fallback is 0. It was 5, which gave Camara five seasons from Brazil to Qatar.
+SEASONS_FALLBACK = 0
 
 DEFAULT_START_PROCEDURE = {
     "Mercedes": 0.00, "Ferrari": 0.05, "McLaren": 0.05, "Red Bull": 0.00,
@@ -384,7 +387,9 @@ def driver_experience(grid, prev_results):
         else:
             finish = fallback
             substitutes.append(name)
-        out[name] = {"f1_seasons": SEASONS.get(name, 5), "r1_finish": finish}
+        if name not in SEASONS:
+            print(f"  {name}: not in SEASONS, f1_seasons set to {SEASONS_FALLBACK}")
+        out[name] = {"f1_seasons": SEASONS.get(name, SEASONS_FALLBACK), "r1_finish": finish}
     return out, substitutes
 
 

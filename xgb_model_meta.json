@@ -1286,8 +1286,8 @@
   "random_state": 42,
   "verbosity": 0
  },
- "training_races": 112,
- "training_rows": 2280,
+ "training_races": 113,
+ "training_rows": 2302,
  "seasons": [
   2022,
   2023,
@@ -1295,5 +1295,5 @@
   2025,
   2026
  ],
- "last_race": "2026 R21 Las Vegas Grand Prix"
+ "last_race": "2026 R22 Qatar Grand Prix"
 }
