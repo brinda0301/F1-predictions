@@ -606,6 +606,34 @@
       "xgb_brier": 0.5466,
       "pole_log_loss": 0.6843,
       "pole_brier": 0.2966
+    },
+    {
+      "round": 22,
+      "race": "Qatar",
+      "predicted_winner": "George Russell",
+      "predicted_win_pct": 76.72,
+      "actual_winner": "Andrea Kimi Antonelli",
+      "correct": false,
+      "podium_predicted": [
+        "George Russell",
+        "Andrea Kimi Antonelli",
+        "Lando Norris"
+      ],
+      "podium_actual": [
+        "Andrea Kimi Antonelli",
+        "George Russell",
+        "Oscar Piastri"
+      ],
+      "podium_overlap": 2,
+      "mean_position_error": 1.33,
+      "xgb_winner_correct": false,
+      "xgb_podium_overlap": 2,
+      "mc_log_loss": 1.7813,
+      "mc_brier": 1.2809,
+      "xgb_log_loss": 1.9454,
+      "xgb_brier": 1.303,
+      "pole_log_loss": 1.6687,
+      "pole_brier": 0.9285
     }
   ],
   "engine_versions": [
