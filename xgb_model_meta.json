@@ -884,6 +884,10 @@
    [
     "2025-12-07",
     0.7744
+   ],
+   [
+    "2026-12-06",
+    0.8982
    ]
   ],
   "rodriguez": [
@@ -1257,7 +1261,7 @@
    "date": "2026-12-06"
   }
  },
- "ot_mean": 0.75199,
+ "ot_mean": 0.75252,
  "features": [
   "gap",
   "log_grid",
@@ -1286,8 +1290,8 @@
   "random_state": 42,
   "verbosity": 0
  },
- "training_races": 113,
- "training_rows": 2302,
+ "training_races": 114,
+ "training_rows": 2324,
  "seasons": [
   2022,
   2023,
@@ -1295,5 +1299,5 @@
   2025,
   2026
  ],
- "last_race": "2026 R22 Qatar Grand Prix"
+ "last_race": "2026 R23 Abu Dhabi Grand Prix"
 }

@@ -8,14 +8,14 @@ Monte Carlo vs XGBoost, predicting every 2026 Grand Prix winner from timing data
 
 1. **The original model added nothing over the grid.** A 48-race backtest of 2024-2025 showed it picked the pole sitter in 45 races and tied "always pick pole" at 28 winners each. Fifteen of eighteen features changed nothing.
 2. **Both models were rebuilt at R17 and tested on races they had not seen.** XGBoost v2 cut log loss from 1.461 to 1.062 and went from 5 to 8 correct winners over 13 rounds. Monte Carlo went from 1.390 to 1.083 on 2026 and from 1.821 to 1.445 on 2024-2025.
-3. **Live since the rebuild, both models beat the pole baseline on log loss in 4 of 6 races.** Average across R17-R22: Monte Carlo 1.307, XGBoost 1.398, always picking pole 1.489. Both models named the R17, R18 and R20 winners, all from pole, and missed R19, won by Verstappen from P5. At R21 they split and XGBoost named Verstappen from pole. At R22 both put about 75% on Russell from pole and Antonelli won from P2, after topping all three practice sessions. Pole beat both models at R21 and R22.
+3. **Live since the rebuild, R17 to R23, both models beat the pole baseline on average log loss.** Monte Carlo 1.571, XGBoost 1.745, always picking pole 1.775. Monte Carlo beat pole in 5 of 7 races, XGBoost in 4 of 7. Both named the R17, R18 and R20 winners from pole. XGBoost alone named Verstappen from pole at R21. Both missed R19 (Verstappen from P5), R22 (Antonelli from P2, fastest in all three practice sessions) and R23 (Verstappen from P4).
 4. **Winner counts barely move. Probability on the winner does.** Hit rate cannot separate a good model from the grid, so every round is scored on log loss.
 
 ## The Two Models
 
-**Monte Carlo** (`engine.py`). Eighteen weighted features per driver feed a softmax, then 100,000 simulated races add safety cars, rain, retirements and strategy noise. Feature weights recalibrate after each race by gradient descent.
+**Monte Carlo** (`engine.py`). Eighteen weighted features per driver feed a softmax, then 100,000 simulated races add safety cars, rain, retirements and strategy noise. Weights were set by gradient descent and backtests through R18, then frozen from R19 to the end of the season.
 
-**XGBoost v2** (`xgb_model.py`, from R17). A win classifier trained on 2022-2026 races, 2,214 driver rows after R18. Six timing inputs: qualifying gap to the fastest lap, log grid slot, gap to teammate, sprint finish, circuit overtaking index, margin to the next-fastest car. Monotone constraints guarantee a faster lap, better grid slot or better sprint finish never lowers a driver's chances. Refit after every race.
+**XGBoost v2** (`xgb_model.py`, from R17). A win classifier trained on 2022-2026 races, 2,324 driver rows after the final race. Six timing inputs: qualifying gap to the fastest lap, log grid slot, gap to teammate, sprint finish, circuit overtaking index, margin to the next-fastest car. Monotone constraints guarantee a faster lap, better grid slot or better sprint finish never lowers a driver's chances. Refit after every race.
 
 XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranked the pole sitter tenth after he won the sprint. Its code is in git history.
 
@@ -45,11 +45,13 @@ XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranke
 | 20 | Brazilian GP | Lando Norris (60.56%) | Lando Norris (77.0%) | Lando Norris | Correct | Correct |
 | 21 | Las Vegas GP | Andrea Kimi Antonelli (39.48%) | Max Verstappen (37.3%) | Max Verstappen | Miss | Correct |
 | 22 | Qatar GP | George Russell (76.72%) | George Russell (75.3%) | Andrea Kimi Antonelli | Miss | Miss |
-| 23 | Abu Dhabi GP | Isack Hadjar (36.23%) | Isack Hadjar (58.6%) | pending | | |
+| 23 | Abu Dhabi GP | Isack Hadjar (36.23%) | Isack Hadjar (58.6%) | Max Verstappen | Miss | Miss |
 
-**Kimi Antonelli clinched the 2026 title at Mexico City** with a third place and four races left, the youngest champion in F1 history at 20. He won 10 of the first 22 races. Monte Carlo picked him to win 6 times and was right 4 of those.
+**Kimi Antonelli clinched the 2026 title at Mexico City** with a third place and four races left, the youngest champion in F1 history at 20. He won 10 of the 23 races. Monte Carlo picked him to win 6 times and was right 4 of those.
 
-**After 22 races**: Monte Carlo 12/22 winners (55%). XGBoost 9/19 (47%). Always picking pole: 15/22 (68%).
+**Final, 23 races**: Monte Carlo 12/23 winners (52%). XGBoost 9/20 (45%). Always picking pole: 15/23 (65%). The front row won 20 of 23.
+
+**Season log loss, all races**: Monte Carlo 1.515, XGBoost 1.561 (from R4), always picking pole 1.296. Before the rebuild Monte Carlo trailed pole by 0.40 (1.490 vs 1.086 over R1-R16). After it, Monte Carlo led pole by 0.20 (1.571 vs 1.775 over R17-R23). The two spans cover different races, so the swing is evidence, not proof.
 
 **Log loss, R1-R16 as published** (lower is better): Monte Carlo 1.490, XGBoost v1 1.461 over 13 rounds, pole baseline 1.086. The pole baseline beat both published models. That gap is what the R17 upgrades target.
 
@@ -63,6 +65,7 @@ XGBoost v1, R4-R16, was a position regressor on 2026 data alone. At R17 it ranke
 | R20 Brazil | Norris, from pole | 0.502 | 0.261 | 0.684 | Verstappen P2 from P21. Monte Carlo had him P3 on the podium at 38%. Hadjar P3 from P5. Antonelli, P2 on the grid, finished P5 |
 | R21 Las Vegas | Verstappen, from pole | 1.503 | 0.986 | 0.684 | Models split. Antonelli set the fastest qualifying lap, started P6 after an engine penalty and finished P4. Piastri P3 from P17. Russell P9 from P2 |
 | R22 Qatar | Antonelli, from P2 | 1.781 | 1.945 | 1.669 | Both models gave Russell about 75% from pole. Antonelli topped FP1, FP2 and FP3 and won. Practice pace is the off-season priority. R22 qualifying times come from the race file: the timing API listed the order without times |
+| R23 Abu Dhabi | Verstappen, from P4 | 3.158 | 3.831 | 3.490 | Hadjar's first pole. Verstappen qualified 0.208s behind him and the teammate-gap feature cut his chance to 4.2% and 2.1%. Monte Carlo still beat pole. Norris, fastest in FP2 and FP3, finished P4 from P7 |
 
 Mexico is the case flagged in the season review: the sharper Monte Carlo puts little on drivers behind the favourite, so a P5 winner costs about 3.4. Both models still lost less than the pole baseline, which gives P5 about 1%. First of the six frozen races.
 
@@ -216,9 +219,9 @@ Python 3.12, NumPy, XGBoost, scikit-learn, FastF1, Streamlit, Plotly. Race data 
 - **Mean position error**: still counts a retirement from the front as a 17-place miss.
 - **Ensemble**: XGBoost picks the podium set, Monte Carlo orders it.
 - **Too little probability for long shots**: Monte Carlo is not overconfident on its favourite. Across 20 races, drivers it gave 30 to 50% won 6 of 9 times, and drivers above 50% won 4 of 5. The weakness is the tail: when the favourite loses, the winner had almost nothing (Mexico, P5 winner, cost 3.39). Test blending with the pole prior on data not used to choose settings.
-- **Practice pace for XGBoost**: Leclerc topped FP1 and FP2 at Austin and finished P2 with 3.6% from XGBoost, which reads no practice data.
+- **Practice pace for XGBoost (first priority)**: XGBoost reads no practice data and Monte Carlo gives it 5%. Leclerc topped FP1 and FP2 at Austin and got 3.6%. Russell topped FP2 and FP3 at Las Vegas and got 5.5%. Antonelli topped all three sessions at Qatar, got 14% to 17%, and won.
 - **Refresh hand-set team constants** from measured pace. Neutral values failed at R18, so the constants carry signal but are stale.
-- **Teammate gap**: rewards beating a teammate who had a bad session (Norris P3 from P6 at Mexico). A cap failed at R19. Revisit with the full season.
+- **Teammate gap (second priority)**: rewards beating a teammate who had a bad session (Norris P3 from P6 at Mexico) and punishes losing to one on form. Russell, 0.33s behind Antonelli, got 5.5% from P2 at Las Vegas. Verstappen, 0.21s behind Hadjar, got 2.1% to 4.2% from P4 at Abu Dhabi and won. A cap failed at R19. Retest with the full season.
 - **Wet qualifying**: lap times from different sessions are not comparable when the track changes. R20 used Q1 laps for everyone. Test both rules on past wet sessions before adopting one.
 
 Detailed race analyses, the R14 audit and the data bugs: [docs/season-notes.md](docs/season-notes.md).

@@ -634,6 +634,34 @@
       "xgb_brier": 1.303,
       "pole_log_loss": 1.6687,
       "pole_brier": 0.9285
+    },
+    {
+      "round": 23,
+      "race": "Abu_Dhabi",
+      "predicted_winner": "Isack Hadjar",
+      "predicted_win_pct": 36.23,
+      "actual_winner": "Max Verstappen",
+      "correct": false,
+      "podium_predicted": [
+        "Isack Hadjar",
+        "Andrea Kimi Antonelli",
+        "George Russell"
+      ],
+      "podium_actual": [
+        "Max Verstappen",
+        "Oscar Piastri",
+        "Andrea Kimi Antonelli"
+      ],
+      "podium_overlap": 1,
+      "mean_position_error": 3.33,
+      "xgb_winner_correct": false,
+      "xgb_podium_overlap": 1,
+      "mc_log_loss": 3.1583,
+      "mc_brier": 1.1124,
+      "xgb_log_loss": 3.8306,
+      "xgb_brier": 1.3362,
+      "pole_log_loss": 3.4895,
+      "pole_brier": 1.2444
     }
   ],
   "engine_versions": [
